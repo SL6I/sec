@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Comprehensive Interactive Study Guide for Introduction to Cyber Security (SEC1101) — Lectures 06 through 13. Dark mode, quizzes, and full summaries.">
+<title>Cyber Security Study Guide — SEC1101 Final Exam</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-card: #1c2128;
+    --bg-card-hover: #21262d;
+    --bg-quiz: #1a1f27;
+    --accent: #58a6ff;
+    --accent-glow: rgba(88, 166, 255, 0.15);
+    --accent2: #bc8cff;
+    --accent3: #7ee787;
+    --green: #3fb950;
+    --green-bg: rgba(63, 185, 80, 0.12);
+    --red: #f85149;
+    --red-bg: rgba(248, 81, 73, 0.12);
+    --yellow: #e3b341;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-muted: #6e7681;
+    --border: #30363d;
+    --border-light: #21262d;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.3);
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+  /* ===== TOP NAV BAR ===== */
+  .top-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .top-bar .logo {
+    font-weight: 800; font-size: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.3px;
+  }
+  .top-bar .logo span { font-weight: 400; opacity: 0.7; }
+  .top-bar .progress-bar {
+    position: absolute; bottom: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+    transition: width 0.3s;
+    border-radius: 0 2px 2px 0;
+  }
+  .menu-toggle {
+    display: none; background: none; border: none; color: var(--text-primary);
+    font-size: 24px; cursor: pointer; padding: 8px;
+  }
+
+  /* ===== SIDEBAR (TOC) ===== */
+  .sidebar {
+    position: fixed; top: 64px; left: 0; bottom: 0;
+    width: 280px; background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 20px 0; z-index: 900;
+    transition: transform var(--transition);
+  }
+  .sidebar h3 {
+    padding: 0 20px 12px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--text-muted);
+  }
+  .sidebar a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 20px; color: var(--text-secondary);
+    text-decoration: none; font-size: 13.5px; font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all var(--transition);
+  }
+  .sidebar a:hover {
+    color: var(--text-primary); background: var(--accent-glow);
+    border-left-color: var(--accent);
+  }
+  .sidebar a.active {
+    color: var(--accent); background: var(--accent-glow);
+    border-left-color: var(--accent); font-weight: 600;
+  }
+  .sidebar a .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--bg-card); font-size: 11px; font-weight: 700;
+    color: var(--accent); flex-shrink: 0;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    margin-left: 280px; margin-top: 64px;
+    max-width: 920px; padding: 40px 48px 80px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center; padding: 60px 20px 50px;
+    border-bottom: 1px solid var(--border); margin-bottom: 48px;
+  }
+  .hero .badge {
+    display: inline-block; padding: 6px 14px; border-radius: 20px;
+    background: var(--accent-glow); border: 1px solid rgba(88,166,255,0.2);
+    color: var(--accent); font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 38px; font-weight: 800; line-height: 1.2;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 16px;
+  }
+  .hero p { color: var(--text-secondary); font-size: 16px; max-width: 600px; margin: 0 auto; }
+
+  /* ===== CHAPTER SECTION ===== */
+  .chapter {
+    margin-bottom: 64px; padding-bottom: 48px;
+    border-bottom: 1px solid var(--border-light);
+    animation: fadeUp 0.5s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .chapter-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+  }
+  .chapter-num {
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-weight: 800; font-size: 18px; flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(88,166,255,0.25);
+  }
+  .chapter-header h2 {
+    font-size: 26px; font-weight: 700; color: var(--text-primary);
+    line-height: 1.25;
+  }
+  .chapter-header h2 small {
+    display: block; font-size: 12px; font-weight: 600;
+    color: var(--text-muted); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 4px;
+  }
+
+  /* ===== CONTENT CARDS ===== */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px 28px;
+    margin-bottom: 20px; transition: all var(--transition);
+  }
+  .card:hover {
+    border-color: rgba(88,166,255,0.25);
+    box-shadow: 0 0 0 1px rgba(88,166,255,0.1);
+  }
+  .card h3 {
+    font-size: 17px; font-weight: 700; color: var(--accent);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .card h3::before {
+    content: ''; display: inline-block; width: 4px; height: 20px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2));
+    border-radius: 2px;
+  }
+  .card h4 {
+    font-size: 14.5px; font-weight: 600; color: var(--accent2);
+    margin: 16px 0 8px;
+  }
+  .card p, .card li { color: var(--text-secondary); line-height: 1.75; }
+  .card ul, .card ol { padding-left: 20px; margin: 8px 0; }
+  .card li { margin-bottom: 6px; }
+  .card strong, .card b { color: var(--text-primary); font-weight: 600; }
+
+  .key-term {
+    color: var(--accent3); font-weight: 600;
+  }
+  .example-box {
+    background: rgba(188, 140, 255, 0.06);
+    border-left: 3px solid var(--accent2);
+    padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 12px 0; font-size: 13.5px; color: var(--text-secondary);
+  }
+  .example-box::before {
+    content: '💡 Example: '; font-weight: 600; color: var(--accent2);
+  }
+
+  .comparison-table {
+    width: 100%; border-collapse: collapse; margin: 16px 0;
+    font-size: 13.5px;
+  }
+  .comparison-table th {
+    background: var(--bg-secondary); color: var(--accent);
+    padding: 10px 14px; text-align: left; font-weight: 600;
+    border-bottom: 2px solid var(--accent);
+  }
+  .comparison-table td {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .comparison-table tr:hover td { background: rgba(88,166,255,0.04); }
+
+  /* ===== QUIZ SECTION ===== */
+  .quiz-section {
+    margin-top: 36px; padding-top: 32px;
+    border-top: 2px solid var(--border);
+  }
+  .quiz-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 20px; font-weight: 700; color: var(--accent3);
+    margin-bottom: 8px;
+  }
+  .quiz-subtitle {
+    color: var(--text-muted); font-size: 13px; margin-bottom: 24px;
+  }
+  .quiz-score-bar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 20px; border-radius: var(--radius-sm);
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    margin-bottom: 24px; font-size: 14px;
+  }
+  .quiz-score-bar .score-text { color: var(--text-secondary); }
+  .quiz-score-bar .score-num { color: var(--accent3); font-weight: 700; font-size: 18px; }
+  .quiz-score-bar .reset-btn {
+    margin-left: auto; background: none; border: 1px solid var(--border);
+    color: var(--text-secondary); padding: 6px 14px; border-radius: 6px;
+    cursor: pointer; font-size: 12px; font-weight: 600; transition: all var(--transition);
+  }
+  .quiz-score-bar .reset-btn:hover {
+    border-color: var(--red); color: var(--red);
+  }
+
+  .question {
+    background: var(--bg-quiz); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 24px; margin-bottom: 16px;
+    transition: border-color var(--transition);
+  }
+  .question.answered-correct { border-color: var(--green); }
+  .question.answered-wrong { border-color: var(--red); }
+  .question .q-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .question .q-label.mcq { color: var(--accent); }
+  .question .q-label.tf { color: var(--yellow); }
+  .question .q-text {
+    font-size: 14.5px; font-weight: 600; color: var(--text-primary);
+    margin-bottom: 14px; line-height: 1.6;
+  }
+  .question .options { display: flex; flex-direction: column; gap: 8px; }
+  .question .option {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); cursor: pointer;
+    font-size: 13.5px; color: var(--text-secondary);
+    transition: all var(--transition); user-select: none;
+  }
+  .question .option:hover:not(.disabled) {
+    border-color: var(--accent); background: var(--accent-glow);
+    color: var(--text-primary);
+  }
+  .question .option .radio {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+  }
+  .question .option.correct {
+    border-color: var(--green); background: var(--green-bg);
+    color: var(--text-primary);
+  }
+  .question .option.correct .radio {
+    border-color: var(--green); background: var(--green);
+  }
+  .question .option.correct .radio::after {
+    content: '✓'; color: #fff; font-size: 11px; font-weight: 700;
+  }
+  .question .option.wrong {
+    border-color: var(--red); background: var(--red-bg);
+    color: var(--text-primary);
+  }
+  .question .option.wrong .radio {
+    border-color: var(--red); background: var(--red);
+  }
+  .question .option.wrong .radio::after {
+    content: '✕'; color: #fff; font-size: 11px; font-weight: 700;
+  }
+  .question .option.disabled { cursor: default; opacity: 0.6; }
+  .question .option.disabled.correct { opacity: 1; }
+  .question .explanation {
+    margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; line-height: 1.6; display: none;
+  }
+  .question .explanation.show { display: block; }
+  .question .explanation.correct-exp {
+    background: var(--green-bg); border-left: 3px solid var(--green);
+    color: var(--green);
+  }
+  .question .explanation.wrong-exp {
+    background: var(--red-bg); border-left: 3px solid var(--red);
+    color: var(--red);
+  }
+
+  /* ===== BACK TO TOP ===== */
+  .back-to-top {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--accent); color: #fff; border: none;
+    font-size: 20px; cursor: pointer; display: none;
+    align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(88,166,255,0.35);
+    transition: all var(--transition); z-index: 999;
+  }
+  .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(88,166,255,0.45); }
+  .back-to-top.show { display: flex; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; padding: 24px 20px 60px; }
+    .menu-toggle { display: block; }
+    .hero h1 { font-size: 28px; }
+    .chapter-header h2 { font-size: 22px; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 36px 12px 30px; }
+    .hero h1 { font-size: 22px; }
+    .card { padding: 18px 20px; }
+    .question { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<nav class="top-bar">
+  <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">☰</button>
+  <div class="logo">CyberSec <span>Study Guide</span></div>
+  <div style="font-size:12px;color:var(--text-muted);">SEC1101 — Final Exam Prep</div>
+  <div class="progress-bar" id="progressBar"></div>
+</nav>
+
+<!-- ===== SIDEBAR / TOC ===== -->
+<aside class="sidebar" id="sidebar">
+  <h3>📚 Table of Contents</h3>
+  <a href="#ch6"><span class="num">06</span> Management &amp; Incident Response</a>
+  <a href="#ch7"><span class="num">07</span> Risk Analysis</a>
+  <a href="#ch8"><span class="num">08</span> Network Security</a>
+  <a href="#ch9"><span class="num">09</span> Operating Systems Security</a>
+  <a href="#ch10"><span class="num">10</span> Security Monitoring</a>
+  <a href="#ch11"><span class="num">11</span> Strategic Defenses</a>
+  <a href="#ch12"><span class="num">12</span> Social Engineering (Part 1)</a>
+  <a href="#ch13"><span class="num">13</span> Ethics &amp; Computer Crime</a>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">📖 SEC1101 — Lectures 06–13</div>
+    <h1>Introduction to Cyber Security<br>Interactive Study Guide</h1>
+    <p>A comprehensive, quiz-powered review of every key concept — from security management and risk analysis to network defenses, OS security, social engineering, and ethics.</p>
+  </section>
+
+  <!-- ============================== -->
+  <!-- CHAPTER 6 -->
+  <!-- ============================== -->
+  <section class="chapter" id="ch6">
+    <div class="chapter-header">
+      <div class="chapter-num">06</div>
+      <h2><small>Lecture 06 — Chapter 10</small>Management &amp; Incident Response</h2>
+    </div>
+
+    <div class="card">
+      <h3>Security Planning &amp; Goals</h3>
+      <p>In the past, <strong>mainframes</strong> were guarded by dedicated data-center staff. Today, <strong>individual users</strong> bear much of the responsibility — yet many neglect basics like updates, virus scans, and backups.</p>
+      <p>Every system must satisfy the <strong>CIA Triad</strong>:</p>
+      <ul>
+        <li><span class="key-term">Confidentiality</span> — keeping data private.</li>
+        <li><span class="key-term">Integrity</span> — keeping data accurate and unchanged.</li>
+        <li><span class="key-term">Availability</span> — ensuring systems are usable when needed.</li>
+      </ul>
+      <p>A <strong>security plan</strong> is a written document that describes how an organization protects its information. It serves as both a record of current practices <em>and</em> a blueprint for improvement.</p>
+    </div>
+
+    <div class="card">
+      <h3>Contents of a Security Plan (7 Parts)</h3>
+      <ol>
+        <li><strong>Policy</strong> — defines security goals and the team's commitment.</li>
+        <li><strong>Current State</strong> — shows the present level of security.</li>
+        <li><strong>Security Requirements</strong> — lists what is allowed or forbidden.</li>
+        <li><strong>Recommended Controls</strong> — maps controls to vulnerabilities.</li>
+        <li><strong>Accountability</strong> — assigns responsibility <em>by title, not name</em>.</li>
+        <li><strong>Timetable</strong> — sets deadlines; most serious risks first.</li>
+        <li><strong>Maintenance</strong> — defines when and how the plan is reviewed.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Security Policy</h3>
+      <p>A short, <strong>high-level statement</strong> describing <em>what</em> to protect, <em>why</em>, and <em>who</em> is responsible. A good policy answers three questions:</p>
+      <ol>
+        <li>Who should be allowed access?</li>
+        <li>Which systems / resources can they access?</li>
+        <li>What type of access (read, write, modify)?</li>
+      </ol>
+      <div class="example-box">A hospital's policy focuses on patient confidentiality and system availability, while an online store's policy secures its web platform and customer orders.</div>
+    </div>
+
+    <div class="card">
+      <h3>Accountability, Timetable &amp; Maintenance</h3>
+      <ul>
+        <li><strong>Accountability</strong> — Responsibilities are listed by <em>organizational title</em> (e.g., "Network Security Administrator"), not personal name, so they survive staff changes.</li>
+        <li><strong>Timetable</strong> — A plan can't be completed all at once; the schedule must be <em>flexible and extensible</em>, with the most critical risks addressed first.</li>
+        <li><strong>Maintenance</strong> — The plan needs periodic reviews (e.g., every 9 months or after major changes) because new threats appear and existing controls can become outdated.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Security Planning Team &amp; Commitment</h3>
+      <p>A cross-functional team (ideally <strong>5–9 members</strong>) representing hardware, administration, programming, physical security, HR, and finance develops the plan.</p>
+      <p>Three groups share commitment:</p>
+      <ul>
+        <li><strong>Planning team</strong> — designs the plan.</li>
+        <li><strong>Employees / users</strong> — must understand and follow controls.</li>
+        <li><strong>Management</strong> — must enforce and fund the plan, treating security as a business priority.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Business Continuity Planning (BCP)</h3>
+      <p>A <span class="key-term">Business Continuity Plan</span> explains how an organization will keep working during or after a <em>serious, long-term disruption</em> (fire, flood, network outage, software crash).</p>
+      <p>Unlike a normal security plan (day-to-day protection), a BCP focuses on maintaining critical operations even at a reduced scale until normalcy returns.</p>
+    </div>
+
+    <div class="card">
+      <h3>Incident Response Plan</h3>
+      <p>A <strong>security incident</strong> is any event that may harm the CIA of data (missing file, strange behavior, major slowdown). An <strong>Incident Response Plan</strong> contains <strong>4 phases</strong>:</p>
+      <ol>
+        <li><strong>Advance Planning</strong> — preparing policies, roles, and tools.</li>
+        <li><strong>Triage</strong> — assessing and prioritizing.</li>
+        <li><strong>Running the Incident</strong> — containing, investigating, and resolving.</li>
+        <li><strong>Review</strong> — learning from the event to improve future response.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>CSIRTs &amp; SOCs</h3>
+      <p>A <span class="key-term">CSIRT</span> (Computer Security Incident Response Team) — also called <strong>CERT</strong> — detects, analyzes, and responds to security problems.</p>
+      <h4>CSIRT Skills</h4>
+      <ul>
+        <li>Digital forensics, malware analysis, network defense, incident analysis.</li>
+      </ul>
+      <h4>Types of CSIRTs</h4>
+      <ul>
+        <li><strong>Organizational</strong> — handles incidents inside one company.</li>
+        <li><strong>Coordination Center</strong> — helps multiple organizations collaborate.</li>
+        <li><strong>National</strong> — leads response across a country.</li>
+        <li><strong>Sector</strong> — focuses on health, finance, education, etc.</li>
+        <li><strong>Vendor</strong> — fixes issues with its own products.</li>
+        <li><strong>Outsourced</strong> — an external team hired to handle incidents.</li>
+      </ul>
+      <p>A <span class="key-term">SOC</span> (Security Operations Center) monitors and protects computer systems <strong>24/7</strong>.</p>
+    </div>
+
+    <!-- QUIZ CH6 -->
+    <div class="quiz-section" id="quiz6">
+      <div class="quiz-title">🧪 Chapter 6 Quiz</div>
+      <div class="quiz-subtitle">17 Multiple Choice + 5 True/False — Click an answer to check it!</div>
+      <div class="quiz-score-bar">
+        <span class="score-text">Score:</span>
+        <span class="score-num" id="score6">0 / 22</span>
+        <button class="reset-btn" onclick="resetQuiz('ch6')">Reset</button>
+      </div>
+      <div id="questions6"></div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- CHAPTER 7 -->
+  <!-- ============================== -->
+  <section class="chapter" id="ch7">
+    <div class="chapter-header">
+      <div class="chapter-num">07</div>
+      <h2><small>Lecture 07 — Chapter 10</small>Risk Analysis</h2>
+    </div>
+
+    <div class="card">
+      <h3>Key Terminologies</h3>
+      <ul>
+        <li><span class="key-term">Asset</span> — anything of value to the organization.</li>
+        <li><span class="key-term">Vulnerability</span> — a weakness that can be exploited by a threat.</li>
+        <li><span class="key-term">Threat</span> — a potential cause of an unwanted incident.</li>
+        <li><span class="key-term">Risk</span> — the probability that a threat will exploit a vulnerability to cause loss.</li>
+        <li><span class="key-term">Controls</span> — countermeasures to avoid, mitigate, or counteract risks.</li>
+      </ul>
+      <div class="example-box">Customer PII (Personally Identifiable Information) is a <strong>critical asset</strong>; an unpatched web server is a <strong>vulnerability</strong>; a SQL injection attempt is a <strong>threat</strong>.</div>
+    </div>
+
+    <div class="card">
+      <h3>Risk Analysis</h3>
+      <p><strong>Risk analysis</strong> is an organized process to identify, assess, and reduce risks to an acceptable level. Its goal is to decide <em>which risks to prioritize</em> and <em>how to handle them</em> — accept, reduce, transfer, or avoid.</p>
+      <h4>Dealing with Risk — 3 Options</h4>
+      <ul>
+        <li><strong>Avoid</strong> — change requirements to eliminate the risk.</li>
+        <li><strong>Transfer</strong> — allocate risk to others (outsource, buy insurance).</li>
+        <li><strong>Assume (Accept)</strong> — accept the risk and prepare to deal with losses.</li>
+      </ul>
+      <p>Every risk includes: <strong>impact</strong> (what could be lost), <strong>likelihood</strong> (how probable), <strong>control</strong> (what we can do).</p>
+    </div>
+
+    <div class="card">
+      <h3>6 Steps of Risk Analysis</h3>
+      <ol>
+        <li><strong>Identify Assets</strong> — hardware, software, data, people, documentation, supplies, reputation.</li>
+        <li><strong>Determine Vulnerabilities</strong> — mistakes, malicious insiders, external threats, natural disasters.</li>
+        <li><strong>Estimate Likelihood</strong> — use real data or expert opinions; describe as numbers or words.</li>
+        <li><strong>Estimate Expected Loss</strong> — hardware costs <em>plus</em> hidden costs (time, legal, reputation).</li>
+        <li><strong>Survey &amp; Select Controls</strong> — each vulnerability should have ≥ 1 control; consider benefits <em>and</em> drawbacks.</li>
+        <li><strong>Project Costs &amp; Savings</strong> — use <strong>risk leverage</strong> to compare control cost vs. loss prevented.</li>
+      </ol>
+      <div class="example-box">If a virus attack has probability 0.3 and costs $10,000, the <strong>risk exposure</strong> = 0.3 × $10,000 = $3,000. A $100 antivirus is clearly worth it.</div>
+    </div>
+
+    <div class="card">
+      <h3>Risk Exposure &amp; Risk Leverage</h3>
+      <p><strong>Risk Exposure</strong> = probability threat occurs × cost to organization.</p>
+      <p><strong>Risk Leverage</strong> measures how much benefit is gained for each unit of cost spent on controls. A 10:1 leverage means $10 of benefit for $1 spent.</p>
+    </div>
+
+    <div class="card">
+      <h3>Qualitative vs. Quantitative Risk Analysis</h3>
+      <table class="comparison-table">
+        <tr><th>Method</th><th>Description</th></tr>
+        <tr><td><strong>Qualitative</strong></td><td>Uses words (High / Medium / Low) — easier and faster, but more subjective.</td></tr>
+        <tr><td><strong>Quantitative</strong></td><td>Uses numbers (frequency, dollar amounts) — more precise but data-intensive.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Physical Threats &amp; Security</h3>
+      <p>Not all risks are digital. Physical threats include <strong>fires, floods, theft, and human mistakes</strong>. Organizations use locks, guards, fences, alarms, backups, and insurance. <strong>Defense in depth</strong> — multiple layers so that if one fails, another protects.</p>
+    </div>
+
+    <!-- QUIZ CH7 -->
+    <div class="quiz-section" id="quiz7">
+      <div class="quiz-title">🧪 Chapter 7 Quiz</div>
+      <div class="quiz-subtitle">17 Multiple Choice + 5 True/False — Click an answer to check it!</div>
+      <div class="quiz-score-bar">
+        <span class="score-text">Score:</span>
+        <span class="score-num" id="score7">0 / 22</span>
+        <button class="reset-btn" onclick="resetQuiz('ch7')">Reset</button>
+      </div>
+      <div id="questions7"></div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- CHAPTER 8 -->
+  <!-- ============================== -->
+  <section class="chapter" id="ch8">
+    <div class="chapter-header">
+      <div class="chapter-num">08</div>
+      <h2><small>Lecture 08 — Chapter 6 (6.1–6.5)</small>Network Security</h2>
+    </div>
+
+    <div class="card">
+      <h3>Network Basics</h3>
+      <p>A <strong>network</strong> is a group of connected devices (computers, printers, servers, switches) that share information and resources.</p>
+      <h4>Network Types</h4>
+      <ul>
+        <li><span class="key-term">LAN (Local Area Network)</span> — connects devices within a small area (home, office, campus). A <strong>router</strong> manages traffic and assigns IP addresses.</li>
+        <li><span class="key-term">WAN (Wide Area Network)</span> — connects multiple LANs across large distances. The <strong>internet is the largest WAN</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>The Internet &amp; Protocols</h3>
+      <p>Data is divided into small <strong>packets</strong>, each of which can travel different paths and arrive at different times before being reassembled. Communication follows the <span class="key-term">TCP/IP protocol suite</span>.</p>
+      <p>A <strong>protocol</strong> is a set of rules for how two computers communicate.</p>
+    </div>
+
+    <div class="card">
+      <h3>OSI Model (7 Layers)</h3>
+      <p>The <span class="key-term">Open Systems Interconnection (OSI)</span> model explains how data travels between devices through <strong>7 layers</strong>, each with specific functions. It standardizes network communication so different systems can interoperate.</p>
+    </div>
+
+    <div class="card">
+      <h3>Threats to Network Communications</h3>
+      <ul>
+        <li><span class="key-term">Interception</span> — secretly listening to or viewing private data (eavesdropping / wiretapping). <strong>Passive attack.</strong></li>
+        <li><span class="key-term">Modification</span> — data is changed or tampered with (integrity failure). <strong>Active attack.</strong></li>
+        <li><span class="key-term">Interruption</span> — communication is blocked or services made unavailable (DoS). <strong>Active attack.</strong></li>
+      </ul>
+      <p><strong>Port scanning</strong> — attackers search for open / weak points before launching an attack.</p>
+    </div>
+
+    <div class="card">
+      <h3>Passive vs. Active Attacks</h3>
+      <table class="comparison-table">
+        <tr><th>Passive Attacks</th><th>Active Attacks</th></tr>
+        <tr><td>Attacker <strong>observes</strong> without altering data</td><td>Attacker <strong>changes, blocks, or fakes</strong> data</td></tr>
+        <tr><td>E.g., eavesdropping on passwords</td><td>E.g., modifying messages, replay, DoS</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Modification Attacks</h3>
+      <ul>
+        <li><strong>Sequencing Attack</strong> — message parts arrive out of order.</li>
+        <li><strong>Substitution Attack</strong> — attacker replaces part of a message (e.g., changes bank account number).</li>
+        <li><strong>Insertion Attack</strong> — attacker adds extra data pretending it came from the original sender.</li>
+        <li><strong>Replay Attack</strong> — a valid message is captured and resent later to trick the system. Even encrypted data can be replayed if the system doesn't check freshness.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Denial of Service (DoS) &amp; DDoS</h3>
+      <p><strong>DoS</strong> — attacker overwhelms a service with too many requests so real users can't access it.</p>
+      <p><strong>DDoS (Distributed DoS)</strong> — many compromised computers (<span class="key-term">botnet</span>) flood the target simultaneously. Each infected machine is called a <strong>bot/zombie</strong>. Much harder to stop than single-source DoS.</p>
+    </div>
+
+    <div class="card">
+      <h3>Wireless Network Security</h3>
+      <p><strong>Wi-Fi</strong> uses radio waves instead of cables. Because signals travel through air, they're vulnerable to eavesdropping, rogue access points, and DoS jamming.</p>
+      <h4>Wireless Security Evolution</h4>
+      <ul>
+        <li><strong>WEP</strong> (Wired Equivalent Privacy) — first Wi-Fi security; very weak, breakable in minutes.</li>
+        <li><strong>WPA / WPA2</strong> — much stronger encryption and password requirements.</li>
+      </ul>
+      <p>A <span class="key-term">Rogue Access Point</span> is a fake Wi-Fi network set up by an attacker to trick users into connecting.</p>
+    </div>
+
+    <!-- QUIZ CH8 -->
+    <div class="quiz-section" id="quiz8">
+      <div class="quiz-title">🧪 Chapter 8 Quiz</div>
+      <div class="quiz-subtitle">17 Multiple Choice + 5 True/False — Click an answer to check it!</div>
+      <div class="quiz-score-bar">
+        <span class="score-text">Score:</span>
+        <span class="score-num" id="score8">0 / 22</span>
+        <button class="reset-btn" onclick="resetQuiz('ch8')">Reset</button>
+      </div>
+      <div id="questions8"></div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- CHAPTER 9 -->
+  <!-- ============================== -->
+  <section class="chapter" id="ch9">
+    <div class="chapter-header">
+      <div class="chapter-num">09</div>
+      <h2><small>Lecture 09 — Chapter 5 (5.1–5.3)</small>Operating Systems Security</h2>
+    </div>
+
+    <div class="card">
+      <h3>Why the OS Matters</h3>
+      <p>The <strong>Operating System</strong> controls hardware (CPU, memory, storage) and mediates between users and applications. It is the <strong>first line of defense</strong> — if the OS is compromised, the attacker controls the entire computer.</p>
+    </div>
+
+    <div class="card">
+      <h3>OS Protection Mechanisms</h3>
+      <ul>
+        <li><span class="key-term">User Authentication</span> — verifies identity via username/password/fingerprint.</li>
+        <li><span class="key-term">Access Control</span> — decides who can read, write, delete, or execute files (uses ACLs).</li>
+        <li><span class="key-term">Memory Protection</span> — prevents one program from accessing another's data (uses base/limit registers or virtual memory). Stops buffer overflow attacks.</li>
+        <li><span class="key-term">Fair Sharing</span> — CPU scheduling ensures no process monopolizes resources.</li>
+        <li><span class="key-term">File &amp; Device Protection</span> — permissions and encryption control access to files, folders, and hardware.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Secure OS Design — Layered Architecture</h3>
+      <p>Security must be <strong>built in from the beginning</strong>, not added later. A secure OS uses <strong>layered design</strong>:</p>
+      <ul>
+        <li><strong>Inner layers</strong> handle critical tasks (memory, hardware).</li>
+        <li><strong>Outer layers</strong> deal with user programs.</li>
+        <li>Each layer protects the one beneath it.</li>
+      </ul>
+      <p>At the center is the <span class="key-term">kernel</span> — the core part managing CPU, memory, and hardware communication.</p>
+    </div>
+
+    <div class="card">
+      <h3>TCB, Reference Monitor &amp; Security Kernel</h3>
+      <ul>
+        <li><span class="key-term">Trusted Computing Base (TCB)</span> — the complete set of hardware and software enforcing all security rules. A <strong>smaller TCB</strong> is easier to test and trust.</li>
+        <li><span class="key-term">Reference Monitor</span> — the <em>concept</em> defining how security checks must work: every access checked, cannot be bypassed, easy to verify.</li>
+        <li><span class="key-term">Security Kernel</span> — the <em>implementation</em> of the Reference Monitor inside the OS kernel.</li>
+      </ul>
+      <h4>Design Principles</h4>
+      <ul>
+        <li><strong>Least Privilege</strong> — each program gets only the access it truly needs.</li>
+        <li><strong>Complete Mediation</strong> — every resource request must be checked.</li>
+        <li><strong>Separation of Privilege</strong> — no single user/process has all control.</li>
+        <li><strong>Open Design</strong> — security comes from strong design, not secrecy.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Rootkits</h3>
+      <p>A <span class="key-term">rootkit</span> is malware that gives an attacker <strong>secret root-level control</strong>. Once installed, it hides inside the OS and can change/delete files, disable antivirus, and grant remote access — all without the user's knowledge.</p>
+      <div class="example-box">The name "root" comes from Unix where <strong>root</strong> is the most powerful user who can change anything.</div>
+    </div>
+
+    <!-- QUIZ CH9 -->
+    <div class="quiz-section" id="quiz9">
+      <div class="quiz-title">🧪 Chapter 9 Quiz</div>
+      <div class="quiz-subtitle">17 Multiple Choice + 5 True/False — Click an answer to check it!</div>
+      <div class="quiz-score-bar">
+        <span class="score-text">Score:</span>
+        <span class="score-num" id="score9">0 / 22</span>
+        <button class="reset-btn" onclick="resetQuiz('ch9')">Reset</button>
+      </div>
+      <div id="questions9"></div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- CHAPTER 10 -->
+  <!-- ============================== -->
+  <section class="chapter" id="ch10">
+    <div class="chapter-header">
+      <div class="chapter-num">10</div>
+      <h2><small>Lecture 10 — Chapter 6 (6.8–6.9)</small>Security Monitoring</h2>
+    </div>
+
+    <div class="card">
+      <h3>Why Prevention Alone Is Not Enough</h3>
+      <p>Even with firewalls, authentication, and access controls, some attacks succeed — especially from <strong>insiders</strong> who already have access. We need <strong>detection</strong> of suspicious activity that bypasses preventive barriers.</p>
+    </div>
+
+    <div class="card">
+      <h3>Key Terminologies</h3>
+      <ul>
+        <li><span class="key-term">Intrusion</span> — unauthorized access or attempt to access a system.</li>
+        <li><span class="key-term">Intrusion Detection</span> — monitoring to identify and alert about unauthorized access.</li>
+        <li><span class="key-term">Intrusion Prevention</span> — actively blocking or controlling access to stop exploitation.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Intrusion Detection System (IDS)</h3>
+      <p>An IDS monitors activity to identify malicious or suspicious behavior. It <strong>complements</strong> preventive controls (firewalls, access controls) as the <em>next line of defense</em>.</p>
+      <h4>Basic IDS Model (Continuous Loop)</h4>
+      <ol>
+        <li><strong>Collect</strong> — gather data from logs, user activities, network traffic.</li>
+        <li><strong>Analyze</strong> — look for unusual patterns.</li>
+        <li><strong>Record</strong> — save events for later investigation.</li>
+        <li><strong>Respond</strong> — send alerts or take basic defensive actions.</li>
+      </ol>
+      <div class="example-box">An IDS acts like a <strong>smoke detector</strong> — it raises an alert when something unusual occurs, but doesn't extinguish the fire.</div>
+    </div>
+
+    <div class="card">
+      <h3>Types of IDS (by Detection Method)</h3>
+      <ul>
+        <li><strong>Signature-Based IDS</strong> — looks for patterns of known attacks. <em>Cannot detect unknown (zero-day) attacks.</em></li>
+        <li><strong>Anomaly-Based IDS</strong> — learns normal behavior and flags deviations. <em>May produce false alarms initially.</em></li>
+        <li><strong>Hybrid IDS</strong> — combines both for better accuracy and coverage.</li>
+      </ul>
+      <h4>Types of IDS (by Location)</h4>
+      <ul>
+        <li><strong>HIDS (Host-Based)</strong> — installed on one computer; monitors logs, file changes, application activity.</li>
+        <li><strong>NIDS (Network-Based)</strong> — separate device watching all network traffic; protects the whole network.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Intrusion Prevention System (IPS)</h3>
+      <p>An IPS is an <strong>advanced IDS with a built-in response</strong>. Placed <em>directly in the path</em> of network traffic, it can:</p>
+      <ul>
+        <li>Block malicious traffic before it reaches the target.</li>
+        <li>Disconnect harmful users.</li>
+        <li>Reject access to files under attack.</li>
+      </ul>
+      <table class="comparison-table">
+        <tr><th>IDS (Detection)</th><th>IPS (Prevention)</th></tr>
+        <tr><td>Monitors and <strong>alerts</strong></td><td>Monitors and <strong>takes action</strong></td></tr>
+        <tr><td>Reacts <strong>after</strong> detection</td><td>Reacts <strong>during</strong> detection</td></tr>
+        <tr><td>Needs <strong>human decision</strong></td><td>Acts <strong>automatically</strong></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Network Management &amp; Tools</h3>
+      <p><strong>Network management</strong> is the continuous process of monitoring, controlling, and maintaining a network. Key tools include:</p>
+      <ul>
+        <li><strong>Load Balancing</strong> — distributes traffic so no single machine is overloaded.</li>
+        <li><strong>SIEM</strong> (Security Information and Event Management) — collects alerts and logs from many devices in one place.</li>
+        <li><strong>NGFW</strong> (Next-Generation Firewall) — applies advanced security rules.</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ CH10 -->
+    <div class="quiz-section" id="quiz10">
+      <div class="quiz-title">🧪 Chapter 10 Quiz</div>
+      <div class="quiz-subtitle">17 Multiple Choice + 5 True/False — Click an answer to check it!</div>
+      <div class="quiz-score-bar">
+        <span class="score-text">Score:</span>
+        <span class="score-num" id="score10">0 / 22</span>
+        <button class="reset-btn" onclick="resetQuiz('ch10')">Reset</button>
+      </div>
+      <div id="questions10"></div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- CHAPTER 11 -->
+  <!-- ============================== -->
+  <section class="chapter" id="ch11">
+    <div class="chapter-header">
+      <div class="chapter-num">11</div>
+      <h2><small>Lecture 11 — Chapter 6 (6.6–6.7)</small>Strategic Defenses</h2>
+    </div>
+
+    <div class="card">
+      <h3>Network Encryption</h3>
+      <p>Data passes through many devices (routers, switches, servers) during transmission. <strong>Encryption</strong> converts readable information into unreadable form that only authorized people can decode.</p>
+      <h4>Two Modes</h4>
+      <ul>
+        <li><span class="key-term">Link Encryption</span> — data encrypted on each connection between devices; <strong>decrypted at every router</strong> to read addresses. Data is safe in transit but visible inside devices.</li>
+        <li><span class="key-term">End-to-End Encryption</span> — data stays encrypted from <strong>sender to receiver</strong>. Only endpoints can read the message. Routers cannot see the content.</li>
+      </ul>
+      <p>Using <strong>both together</strong> provides the strongest protection.</p>
+    </div>
+
+    <div class="card">
+      <h3>Browser Encryption (SSL/TLS)</h3>
+      <p>The padlock 🔒 in your browser means <strong>SSL/TLS</strong> is active ("https://").</p>
+      <h4>How It Works</h4>
+      <ol>
+        <li>Browser requests a secure session.</li>
+        <li>Website sends a <strong>digital certificate</strong> to prove identity.</li>
+        <li>Browser verifies the certificate and creates a <strong>secret key</strong>.</li>
+        <li>Both sides use that key to encrypt all communication.</li>
+      </ol>
+      <p><strong>SSH</strong> (Secure Shell) protects remote logins. <strong>SSL/TLS</strong> protects web browsing, emails, and online payments.</p>
+    </div>
+
+    <div class="card">
+      <h3>IPsec &amp; VPNs</h3>
+      <ul>
+        <li><span class="key-term">IPsec</span> (Internet Protocol Security) — adds encryption and identity checks to Internet communication.</li>
+        <li><span class="key-term">VPN</span> (Virtual Private Network) — creates a <strong>secure tunnel</strong> inside the public Internet, so data travels as if through a private line.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Firewalls</h3>
+      <p>A <span class="key-term">firewall</span> is a security barrier between a trusted network and untrusted networks. It checks all incoming/outgoing traffic and <strong>allows or blocks</strong> based on rules.</p>
+      <h4>Types</h4>
+      <ul>
+        <li><strong>Network Firewall</strong> — protects an entire network; sits between the Internet and internal network.</li>
+        <li><strong>Host/Personal Firewall</strong> — protects a single device (e.g., Windows Firewall).</li>
+      </ul>
+      <h4>How a Firewall Decides</h4>
+      <ol>
+        <li>Allow safe (trusted) communication.</li>
+        <li>Block unsafe (unknown/suspicious) communication.</li>
+        <li>Watch both directions (incoming and outgoing).</li>
+        <li>Keep a <strong>log</strong> of every decision for later review.</li>
+      </ol>
+    </div>
+
+    <!-- QUIZ CH11 -->
+    <div class="quiz-section" id="quiz11">
+      <div class="quiz-title">🧪 Chapter 11 Quiz</div>
+      <div class="quiz-subtitle">17 Multiple Choice + 5 True/False — Click an answer to check it!</div>
+      <div class="quiz-score-bar">
+        <span class="score-text">Score:</span>
+        <span class="score-num" id="score11">0 / 22</span>
+        <button class="reset-btn" onclick="resetQuiz('ch11')">Reset</button>
+      </div>
+      <div id="questions11"></div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- CHAPTER 12 -->
+  <!-- ============================== -->
+  <section class="chapter" id="ch12">
+    <div class="chapter-header">
+      <div class="chapter-num">12</div>
+      <h2><small>Lecture 12 — Chapter 4 (4.1–4.5)</small>Social Engineering &amp; Human Elements (Part 1)</h2>
+    </div>
+
+    <div class="card">
+      <h3>Browser Attacks — Why &amp; How</h3>
+      <p>Browsers connect users directly to the internet, making them prime targets. Attacks succeed when <strong>authentication is weak</strong> — if either side (user or website) is tricked, attackers can position themselves in between.</p>
+      <h4>Attack Vectors</h4>
+      <ol>
+        <li><strong>OS attacks</strong> — damage the system running the browser.</li>
+        <li><strong>Network attacks</strong> — intercept data between browser and website.</li>
+        <li><strong>Browser attacks</strong> — malicious extensions, plug-ins, or code.</li>
+        <li><strong>Website attacks</strong> — compromised site content harms visitors.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Types of Browser Attacks</h3>
+      <ul>
+        <li><span class="key-term">Man-in-the-Browser</span> — a Trojan (e.g., SilentBanker) hides inside the browser and steals data <em>before encryption</em>.</li>
+        <li><span class="key-term">Page-in-the-Middle</span> — a fake login page collects passwords.</li>
+        <li><strong>Program Download Substitution</strong> — fake "free tools" that secretly install malware.</li>
+        <li><span class="key-term">Keystroke Logger</span> — records every keystroke (hardware device or software).</li>
+        <li><strong>CAPTCHA Attacks</strong> — programs or tricked users bypass bot-detection tests.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Attacks Targeting Users — False &amp; Malicious Content</h3>
+      <h4>False or Misleading Content</h4>
+      <ul>
+        <li><strong>Defaced Website</strong> — attacker replaces site content.</li>
+        <li><strong>Fake Website</strong> — copy of a real site (e.g., fake bank).</li>
+        <li><strong>Fake Software</strong> — fake update that installs malware.</li>
+      </ul>
+      <h4>Malicious Web Content</h4>
+      <ul>
+        <li><strong>Substitute/Spoofed Content</strong> — real site modified with malicious links.</li>
+        <li><strong>Web Bug (Tracking Pixel)</strong> — invisible image that secretly reports user activity.</li>
+        <li><strong>Clickjacking</strong> — hides a dangerous button under a harmless one.</li>
+        <li><strong>Drive-By Download</strong> — malware installs automatically just by visiting a compromised site.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Data-Theft Attacks</h3>
+      <ul>
+        <li><span class="key-term">Cross-Site Scripting (XSS)</span> — attacker injects malicious code into a web page; when users visit, their browser runs the code and leaks cookies, passwords, or files.</li>
+        <li><span class="key-term">SQL Injection</span> — attacker sneaks database commands into web forms, causing the database to reveal all data.</li>
+        <li><span class="key-term">Ransomware</span> — attackers encrypt files and demand payment. Paying doesn't guarantee recovery.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Mobile App Security</h3>
+      <p>Mobile apps can access camera, contacts, location, microphone, and health data — often <strong>without users knowing</strong>.</p>
+      <h4>Common Risks</h4>
+      <ul>
+        <li><strong>Excessive permissions</strong> — e.g., a flashlight app requesting location.</li>
+        <li><strong>Spyware</strong> — apps secretly tracking users.</li>
+        <li><strong>Fake/malicious apps</strong> — even in official stores.</li>
+        <li><strong>Weak protection</strong> — poor password storage, no auto-logout.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Email &amp; Phishing Attacks</h3>
+      <ul>
+        <li><strong>Fake Emails</strong> — pretend to come from trusted companies; links lead to fake sites.</li>
+        <li><strong>Spam</strong> — unwanted email sent in bulk (70–80% of all email in 2021). Can carry malware links.</li>
+        <li><span class="key-term">Phishing</span> — "fishing" for private information through fake messages.</li>
+      </ul>
+      <h4>Phishing Variants</h4>
+      <ul>
+        <li><strong>Spear Phishing</strong> — personalized, aimed at specific people/organizations.</li>
+        <li><strong>Smishing</strong> — phishing via SMS/text.</li>
+        <li><strong>Vishing</strong> — phishing via phone/voice calls.</li>
+      </ul>
+      <p>Attackers use <strong>urgency</strong> ("Act now!", "Account suspended!") to exploit busy, emotional people.</p>
+    </div>
+
+    <!-- QUIZ CH12 -->
+    <div class="quiz-section" id="quiz12">
+      <div class="quiz-title">🧪 Chapter 12 Quiz</div>
+      <div class="quiz-subtitle">17 Multiple Choice + 5 True/False — Click an answer to check it!</div>
+      <div class="quiz-score-bar">
+        <span class="score-text">Score:</span>
+        <span class="score-num" id="score12">0 / 22</span>
+        <button class="reset-btn" onclick="resetQuiz('ch12')">Reset</button>
+      </div>
+      <div id="questions12"></div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- CHAPTER 13 -->
+  <!-- ============================== -->
+  <section class="chapter" id="ch13">
+    <div class="chapter-header">
+      <div class="chapter-num">13</div>
+      <h2><small>Lecture 13 — Chapter 11 (11.5–11.8)</small>Computer Crime, Ethics &amp; AI</h2>
+    </div>
+
+    <div class="card">
+      <h3>Computer Crime</h3>
+      <p>A <strong>computer crime</strong> is any illegal act involving computer technology. A computer can be the <strong>target</strong>, the <strong>tool</strong>, or the <strong>evidence container</strong>.</p>
+      <h4>Crime Types</h4>
+      <ul>
+        <li><strong>Crimes targeting computers</strong> — destroy servers, spread malware.</li>
+        <li><strong>Computer as victim</strong> — DoS attacks disrupting systems.</li>
+        <li><strong>Computer as tool</strong> — online fraud, identity theft, cyberstalking.</li>
+      </ul>
+      <h4>Why Criminals Are Hard to Catch</h4>
+      <ul>
+        <li>Crimes cross many countries with different laws.</li>
+        <li>Attackers hide by routing through many computers.</li>
+        <li>Digital evidence is easily deleted or changed.</li>
+        <li>Some countries are "safe havens" with weak cybercrime laws.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Cybersecurity Laws</h3>
+      <h4>Saudi Arabia</h4>
+      <table class="comparison-table">
+        <tr><th>Law</th><th>Purpose</th></tr>
+        <tr><td>Anti-Cybercrime Law</td><td>Criminalizes hacking, data theft, fraud, malware (fines up to 5M SAR, up to 10 years imprisonment).</td></tr>
+        <tr><td>PDPL</td><td>Protects personal data; regulates collection, processing, sharing.</td></tr>
+        <tr><td>E-Transactions Law</td><td>Ensures validity of e-signatures and e-records.</td></tr>
+      </table>
+      <h4>International</h4>
+      <table class="comparison-table">
+        <tr><th>Law</th><th>Focus</th></tr>
+        <tr><td>GDPR (EU)</td><td>Data privacy; model for global laws like PDPL.</td></tr>
+        <tr><td>CFAA (US)</td><td>Criminalizes unauthorized computer access.</td></tr>
+        <tr><td>HIPAA (US)</td><td>Protects medical information privacy.</td></tr>
+        <tr><td>CAN-SPAM (US)</td><td>Regulates commercial emails.</td></tr>
+        <tr><td>Budapest Convention (2001)</td><td>First international cybercrime treaty.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Ethics in Cybersecurity</h3>
+      <p><strong>Law</strong> tells us what is <em>illegal</em>; <strong>ethics</strong> helps us choose what is <em>responsible</em>.</p>
+      <table class="comparison-table">
+        <tr><th>Aspect</th><th>Law</th><th>Ethics</th></tr>
+        <tr><td>Based on</td><td>Government rules</td><td>Personal/professional values</td></tr>
+        <tr><td>Applies to</td><td>Everyone</td><td>Individual judgment</td></tr>
+        <tr><td>Focus</td><td>Legal vs. illegal</td><td>Right vs. wrong</td></tr>
+        <tr><td>Enforcement</td><td>Police, courts, penalties</td><td>Conscience, reputation</td></tr>
+      </table>
+      <div class="example-box">An ethical analyst <strong>reports</strong> a system flaw instead of exploiting it — even if exploitation might go unnoticed.</div>
+    </div>
+
+    <div class="card">
+      <h3>Ethical Decision-Making Framework</h3>
+      <ol>
+        <li><strong>Understand the situation</strong> — gather all facts.</li>
+        <li><strong>Identify who is affected</strong> — users, company, society.</li>
+        <li><strong>Apply ethical principles</strong> — honesty, fairness, privacy, respect.</li>
+        <li><strong>Choose the best action</strong> — the one that protects people most.</li>
+      </ol>
+      <h4>Common Dilemmas</h4>
+      <ul>
+        <li>Using company computers for side projects — fair use of shared resources?</li>
+        <li>Accessing private data "for good reasons" — do intentions justify breaking privacy?</li>
+        <li>Sharing software — "just helping" or piracy?</li>
+        <li>Hacking to test a system — ethical without permission?</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>AI in Cybersecurity</h3>
+      <p>AI is a powerful <strong>double-edged sword</strong>:</p>
+      <h4>AI Helps Defenders</h4>
+      <ul>
+        <li>Detects attacks faster.</li>
+        <li>Analyzes huge data automatically.</li>
+        <li>Predicts threats before they happen.</li>
+      </ul>
+      <h4>AI Helps Attackers</h4>
+      <ul>
+        <li>Generates deepfakes and phishing content.</li>
+        <li>Automates large-scale attacks.</li>
+        <li>Learns system weaknesses.</li>
+      </ul>
+      <h4>Ethical AI Principles</h4>
+      <table class="comparison-table">
+        <tr><th>Principle</th><th>Meaning</th></tr>
+        <tr><td>Respect for Persons</td><td>Protect privacy, get consent before collecting data.</td></tr>
+        <tr><td>Beneficence</td><td>"Do no harm" — prevent AI from amplifying attacks or bias.</td></tr>
+        <tr><td>Justice</td><td>Ensure fair access and unbiased protection for all.</td></tr>
+      </table>
+    </div>
+
+    <!-- QUIZ CH13 -->
+    <div class="quiz-section" id="quiz13">
+      <div class="quiz-title">🧪 Chapter 13 Quiz</div>
+      <div class="quiz-subtitle">17 Multiple Choice + 5 True/False — Click an answer to check it!</div>
+      <div class="quiz-score-bar">
+        <span class="score-text">Score:</span>
+        <span class="score-num" id="score13">0 / 22</span>
+        <button class="reset-btn" onclick="resetQuiz('ch13')">Reset</button>
+      </div>
+      <div id="questions13"></div>
+    </div>
+  </section>
+
+</div><!-- end .main -->
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+
+<script>
+// ============================================================
+// QUIZ DATA — 22 questions per chapter (17 MCQ + 5 TF)
+// ============================================================
+const quizData = {
+  ch6: [
+    {type:'mcq',q:'What are the three components of the CIA Triad?',opts:['Confidentiality, Integrity, Availability','Confidentiality, Identity, Authentication','Control, Integrity, Access','Compliance, Integrity, Availability'],ans:0,exp:'The CIA Triad stands for Confidentiality, Integrity, and Availability — the three fundamental security goals.'},
+    {type:'mcq',q:'How many parts does a security plan contain?',opts:['5','6','7','9'],ans:2,exp:'A security plan has 7 parts: Policy, Current State, Security Requirements, Recommended Controls, Accountability, Timetable, and Maintenance.'},
+    {type:'mcq',q:'In a security plan, accountability should be listed by:',opts:['Personal name','Employee ID number','Organizational title','Email address'],ans:2,exp:'Listing by title (e.g., "Network Security Administrator") ensures responsibility survives staff changes.'},
+    {type:'mcq',q:'What is the primary purpose of a Business Continuity Plan (BCP)?',opts:['To prevent all security incidents','To keep business running during/after major disruptions','To replace the security plan','To train new employees'],ans:1,exp:'A BCP focuses on maintaining critical operations during serious disruptions like fire, flood, or extended outages.'},
+    {type:'mcq',q:'What are the 4 phases of an Incident Response Plan?',opts:['Plan, Execute, Report, Archive','Detect, Analyze, Contain, Recover','Advance Planning, Triage, Running the Incident, Review','Identify, Protect, Detect, Respond'],ans:2,exp:'The 4 phases are: Advance Planning, Triage, Running the Incident, and Review.'},
+    {type:'mcq',q:'What does CSIRT stand for?',opts:['Computer Security Incident Response Team','Cybersecurity Infrastructure Response Technology','Central Security Incident Review Team','Computer System Integrity Recovery Tool'],ans:0,exp:'CSIRT stands for Computer Security Incident Response Team.'},
+    {type:'mcq',q:'A SOC monitors and protects systems:',opts:['Only during business hours','Once a week','24/7','Only when an incident is reported'],ans:2,exp:'A Security Operations Center (SOC) operates 24/7 to monitor and protect systems continuously.'},
+    {type:'mcq',q:'Which type of CSIRT handles incidents inside one company?',opts:['National','Coordination Center','Organizational','Outsourced'],ans:2,exp:'An Organizational CSIRT handles all security incidents within a single company or institution.'},
+    {type:'mcq',q:'A security policy should answer how many key questions?',opts:['2','3','4','5'],ans:1,exp:'A good security policy answers 3 questions: Who has access? Which resources? What type of access?'},
+    {type:'mcq',q:'What ideal size is recommended for a security planning team?',opts:['2 to 4 members','5 to 9 members','10 to 15 members','20+ members'],ans:1,exp:'An effective planning team usually has 5 to 9 members from various departments.'},
+    {type:'mcq',q:'Which group must view security as a business priority, not just a technical issue?',opts:['The planning team','Employees','Management','External auditors'],ans:2,exp:'Management must enforce and support the plan, understanding the financial risks of poor security.'},
+    {type:'mcq',q:'Security requirements describe:',opts:['How to protect assets','What must be protected','Who is in charge of security','When to review the plan'],ans:1,exp:'Security requirements describe WHAT needs protection, not HOW. Controls define the HOW.'},
+    {type:'mcq',q:'What triggers a new risk analysis according to the maintenance section?',opts:['Every day','Whenever significant changes occur','Only after a breach','Never after initial creation'],ans:1,exp:'A new risk analysis should be performed whenever significant changes occur in systems, assets, or threats.'},
+    {type:'mcq',q:'Which of the following is NOT part of a security plan?',opts:['Policy','Recommended Controls','Marketing Strategy','Timetable'],ans:2,exp:'Marketing Strategy is not part of a security plan. The 7 parts are: Policy, Current State, Requirements, Controls, Accountability, Timetable, Maintenance.'},
+    {type:'mcq',q:'What does the "Current State" section of a security plan show?',opts:['Future security goals','The present level of security','Budget allocations','Employee satisfaction'],ans:1,exp:'The Current State section documents the present level of security, including assets, threats, and existing controls.'},
+    {type:'mcq',q:'Digital forensics is a skill of which team?',opts:['Marketing team','CSIRT','HR department','Sales team'],ans:1,exp:'CSIRTs (Computer Security Incident Response Teams) use skills including digital forensics, malware analysis, and network defense.'},
+    {type:'mcq',q:'A Vendor CSIRT focuses on:',opts:['National security coordination','Fixing problems with its own products','Cross-sector collaboration','Government policy'],ans:1,exp:'A Vendor CSIRT fixes problems or issues related to a company\'s own software or hardware products.'},
+    {type:'tf',q:'A security plan can be completed all at once without a timetable.',ans:false,exp:'A security plan CANNOT be completed all at once — it must include a timetable with deadlines and priorities.'},
+    {type:'tf',q:'The CIA Triad includes Confidentiality, Integrity, and Availability.',ans:true,exp:'Correct! The CIA Triad is the foundational model: Confidentiality, Integrity, and Availability.'},
+    {type:'tf',q:'A CERT and a CSIRT are the same thing.',ans:true,exp:'Yes — CERT (Computer Emergency Response Team) is another name for CSIRT.'},
+    {type:'tf',q:'Users play no role in maintaining security — it is entirely the IT department\'s job.',ans:false,exp:'False. Users must understand and follow security controls. All three groups (planning team, employees, management) share responsibility.'},
+    {type:'tf',q:'A good security plan should use simple, non-technical language so everyone can understand it.',ans:true,exp:'Correct! The plan should explain risks and benefits in simple language so all stakeholders can understand and support it.'},
+  ],
+  ch7: [
+    {type:'mcq',q:'What is a "vulnerability" in cybersecurity?',opts:['A type of malware','A weakness that can be exploited by a threat','A backup strategy','A security policy'],ans:1,exp:'A vulnerability is a weakness in an asset or set of assets which can be exploited by a threat.'},
+    {type:'mcq',q:'Risk Exposure is calculated as:',opts:['Assets × Vulnerabilities','Probability × Cost to Organization','Controls ÷ Threats','Likelihood + Impact'],ans:1,exp:'Risk Exposure = Probability that threat occurs × Cost to organization.'},
+    {type:'mcq',q:'How many steps are in the risk analysis process?',opts:['4','5','6','8'],ans:2,exp:'There are 6 steps: Identify Assets, Determine Vulnerabilities, Estimate Likelihood, Estimate Expected Loss, Survey Controls, Project Costs & Savings.'},
+    {type:'mcq',q:'Which is NOT one of the three ways to deal with risk?',opts:['Avoid','Transfer','Ignore','Assume (Accept)'],ans:2,exp:'The three options are Avoid, Transfer, and Assume (Accept). "Ignore" is not an acceptable risk management strategy.'},
+    {type:'mcq',q:'What does "risk leverage" measure?',opts:['The total number of risks','The benefit gained per unit of cost spent on controls','The speed of incident response','The number of vulnerabilities'],ans:1,exp:'Risk leverage shows how much benefit (risk reduction) is gained for each unit of cost spent on controls.'},
+    {type:'mcq',q:'Qualitative risk analysis uses:',opts:['Numbers and statistics','Descriptions and words (High, Medium, Low)','Only automated tools','Mathematical formulas'],ans:1,exp:'Qualitative analysis uses descriptive words like High, Medium, Low — it is easier but more subjective.'},
+    {type:'mcq',q:'Which is an example of a logical (non-physical) asset?',opts:['A printer','A server room','Company reputation','A network cable'],ans:2,exp:'Not all assets are physical. Reputation, trust, and company image are logical assets.'},
+    {type:'mcq',q:'In risk analysis, Step 2 is to:',opts:['Identify assets','Determine vulnerabilities','Estimate likelihood','Select controls'],ans:1,exp:'Step 2 is Determine Vulnerabilities — identifying weaknesses that could cause loss of CIA.'},
+    {type:'mcq',q:'A risk is best described as:',opts:['A guaranteed event','The probability that a threat exploits a vulnerability','A security control','A type of malware'],ans:1,exp:'Risk is the probability that a given threat will exploit vulnerabilities to cause loss or damage.'},
+    {type:'mcq',q:'Which step involves comparing control cost vs. loss prevented?',opts:['Step 1','Step 3','Step 5','Step 6'],ans:3,exp:'Step 6 (Project Costs & Savings) compares how much controls cost with the damage they prevent.'},
+    {type:'mcq',q:'If a virus attack probability is 0.3 and cleanup costs $10,000, the risk exposure is:',opts:['$1,000','$3,000','$10,000','$30,000'],ans:1,exp:'Risk Exposure = 0.3 × $10,000 = $3,000.'},
+    {type:'mcq',q:'Physical security includes all EXCEPT:',opts:['Locks and guards','Fences and alarms','Firewalls and encryption','Backups and insurance'],ans:2,exp:'Firewalls and encryption are technical/digital controls, not physical security measures.'},
+    {type:'mcq',q:'Transferring risk means:',opts:['Eliminating the risk entirely','Allocating risk to others or buying insurance','Accepting the risk','Ignoring the risk'],ans:1,exp:'Transferring risk means allocating it to other systems, people, organizations, or buying insurance.'},
+    {type:'mcq',q:'Which asset type has the highest priority level in the lecture example?',opts:['Bob Worker (Personnel)','Windows 7 (Software)','Customer PII (Data)','Cisco Server (Hardware)'],ans:2,exp:'Customer PII was classified as "Critical" — the highest priority level in the example.'},
+    {type:'mcq',q:'What kind of losses are hardest to measure in Step 4?',opts:['Hardware replacement costs','Hidden costs like time, legal fees, and reputation damage','Electricity costs','Employee salaries'],ans:1,exp:'Hidden losses like time lost, legal costs, and damage to reputation are hard to quantify but very important.'},
+    {type:'mcq',q:'Defense in depth means:',opts:['Using only one very strong control','Using multiple layers of protection','Delaying security implementation','Focusing only on digital threats'],ans:1,exp:'Defense in depth uses multiple layers of protection so that if one fails, another still protects the system.'},
+    {type:'mcq',q:'A control in security is:',opts:['A type of vulnerability','Any action, device, or procedure to reduce a vulnerability','A security incident','A risk analysis report'],ans:1,exp:'A control is any action, device, or procedure used to reduce or remove a vulnerability.'},
+    {type:'tf',q:'Risk analysis should be performed only once and never repeated.',ans:false,exp:'False. Risk analysis should be a continuous activity because risks and probabilities change over time.'},
+    {type:'tf',q:'Every vulnerability should have at least one matching control.',ans:true,exp:'Correct! Each identified weakness should be addressed by at least one protective control.'},
+    {type:'tf',q:'Quantitative risk analysis is faster and easier than qualitative.',ans:false,exp:'False. Qualitative is easier and faster (uses words). Quantitative uses numbers and requires more data.'},
+    {type:'tf',q:'An asset can be something non-physical like experience or trust.',ans:true,exp:'Correct! Not all assets are physical — experience, trust, and company image are logical/intangible assets.'},
+    {type:'tf',q:'If a control costs more than the loss it prevents, it is always a good investment.',ans:false,exp:'False. If a control is more expensive than the loss it prevents, it may not be practical or worthwhile.'},
+  ],
+  ch8: [
+    {type:'mcq',q:'A LAN connects devices within:',opts:['Multiple countries','A small area like a home or office','Only between servers','Across the internet'],ans:1,exp:'A LAN (Local Area Network) connects devices within a small area such as a home, office, or campus.'},
+    {type:'mcq',q:'The largest example of a WAN is:',opts:['A company intranet','Bluetooth','The Internet','A single office network'],ans:2,exp:'The Internet is the largest example of a WAN (Wide Area Network).'},
+    {type:'mcq',q:'Data on the Internet is divided into small pieces called:',opts:['Frames','Packets','Segments','Blocks'],ans:1,exp:'Data is divided into small pieces called packets, which can travel different paths before being reassembled.'},
+    {type:'mcq',q:'TCP/IP is a:',opts:['Hardware device','Protocol suite for communication','Type of malware','Physical cable'],ans:1,exp:'TCP/IP is the protocol suite that ensures packets are sent, routed, and delivered correctly.'},
+    {type:'mcq',q:'The OSI model has how many layers?',opts:['4','5','6','7'],ans:3,exp:'The OSI model has 7 layers, each with specific functions for data transmission.'},
+    {type:'mcq',q:'Eavesdropping / wiretapping is classified as:',opts:['An active attack','A passive attack','A physical attack','A social engineering attack'],ans:1,exp:'Eavesdropping is a passive attack — the attacker observes without altering data.'},
+    {type:'mcq',q:'Which is NOT a type of modification attack?',opts:['Sequencing Attack','Substitution Attack','Replay Attack','Port Scanning'],ans:3,exp:'Port scanning is reconnaissance (searching for open ports), not a modification attack.'},
+    {type:'mcq',q:'A DDoS attack uses many compromised computers called a:',opts:['Firewall','Botnet','VPN','LAN'],ans:1,exp:'A botnet is a network of infected computers (bots/zombies) controlled remotely by the attacker.'},
+    {type:'mcq',q:'Which attack captures a valid message and resends it later?',opts:['Substitution Attack','Insertion Attack','Replay Attack','Sequencing Attack'],ans:2,exp:'A replay attack captures and resends a valid message to trick the system (e.g., duplicate a payment).'},
+    {type:'mcq',q:'A rogue access point is:',opts:['A legitimate Wi-Fi router','A fake Wi-Fi network set up by an attacker','A type of firewall','A wired network device'],ans:1,exp:'A rogue access point is a fake Wi-Fi network created by an attacker to trick users into connecting.'},
+    {type:'mcq',q:'WEP stands for:',opts:['Wireless Encryption Protocol','Wired Equivalent Privacy','Web Endpoint Protection','Wireless Extended Privacy'],ans:1,exp:'WEP = Wired Equivalent Privacy — the first (and very weak) Wi-Fi security standard.'},
+    {type:'mcq',q:'Which wireless security protocol replaced the weak WEP?',opts:['SSH','WPA/WPA2','TCP/IP','FTP'],ans:1,exp:'WPA and WPA2 replaced WEP with much stronger encryption and password requirements.'},
+    {type:'mcq',q:'Port scanning is used by attackers to:',opts:['Encrypt data','Search for open or weak points in a network','Speed up the network','Install updates'],ans:1,exp:'Port scanning is used to find open ports and potential vulnerabilities before launching an attack.'},
+    {type:'mcq',q:'In a DoS attack, the service becomes:',opts:['Faster','Unavailable or very slow for legitimate users','More secure','Encrypted'],ans:1,exp:'A DoS attack overwhelms a service with requests, making it unavailable or extremely slow for real users.'},
+    {type:'mcq',q:'What assigns IP addresses to devices in a LAN?',opts:['A printer','A router','A monitor','A keyboard'],ans:1,exp:'A router manages data traffic and assigns IP addresses to devices on the LAN.'},
+    {type:'mcq',q:'Wireless signals are vulnerable because they:',opts:['Use physical cables','Travel through the air (broadcast)','Are encrypted by default','Cannot be intercepted'],ans:1,exp:'Wireless signals are broadcast through the air, making them susceptible to interception by anyone in range.'},
+    {type:'mcq',q:'An active attack directly:',opts:['Observes data passively','Changes, blocks, or fakes information','Improves network speed','Updates the firewall'],ans:1,exp:'Active attacks directly interfere with communication by changing, blocking, or faking information.'},
+    {type:'tf',q:'Passive attacks change or damage the data being transmitted.',ans:false,exp:'False. Passive attacks only observe — they do NOT change or damage data. Active attacks do that.'},
+    {type:'tf',q:'Each packet on the Internet can travel a different path to reach its destination.',ans:true,exp:'Correct! Packets can take different routes and arrive at different times before being reassembled.'},
+    {type:'tf',q:'WEP was a strong and secure wireless protocol.',ans:false,exp:'False. WEP was very weak and could be broken in minutes. It was replaced by WPA/WPA2.'},
+    {type:'tf',q:'A DDoS attack is harder to stop than a single DoS attack.',ans:true,exp:'Correct! DDoS uses many devices simultaneously, making it much harder to block than a single-source attack.'},
+    {type:'tf',q:'Encrypted data is immune to replay attacks.',ans:false,exp:'False. Even encrypted data can be replayed if the system doesn\'t check whether the message is new or repeated.'},
+  ],
+  ch9: [
+    {type:'mcq',q:'Why is the OS considered the "first line of defense"?',opts:['It runs the fastest','It manages everything — if compromised, the attacker controls the computer','It is the newest software','It has the best user interface'],ans:1,exp:'The OS manages all hardware and software. If it is compromised, the attacker gains full control.'},
+    {type:'mcq',q:'Which OS mechanism prevents one program from accessing another\'s data?',opts:['User Authentication','Fair Sharing','Memory Protection','File Encryption'],ans:2,exp:'Memory Protection divides physical memory into sections and ensures one program cannot access another\'s data.'},
+    {type:'mcq',q:'An Access Control List (ACL) defines:',opts:['CPU scheduling priorities','Who can read, write, delete, or execute files','Network routing paths','Display resolution settings'],ans:1,exp:'ACLs define permissions — who can read, write, delete, or execute specific files and devices.'},
+    {type:'mcq',q:'The TCB should ideally be:',opts:['As large as possible','As small as possible','Equal to the entire OS','Not tested'],ans:1,exp:'A smaller TCB is easier to test, verify, and trust — if any part is compromised, the whole system fails.'},
+    {type:'mcq',q:'The Reference Monitor concept requires all EXCEPT:',opts:['Every access must be checked','It cannot be bypassed','It must be easy to verify','It can be skipped for trusted users'],ans:3,exp:'The Reference Monitor cannot be bypassed for ANY access — every request must be checked.'},
+    {type:'mcq',q:'The Security Kernel is:',opts:['A type of malware','The implementation of the Reference Monitor in the OS','A hardware component','An antivirus program'],ans:1,exp:'The Security Kernel is the actual implementation of the Reference Monitor model inside the OS.'},
+    {type:'mcq',q:'Which design principle states "each program gets only the access it truly needs"?',opts:['Complete Mediation','Separation of Privilege','Least Privilege','Open Design'],ans:2,exp:'Least Privilege means giving each program or user only the minimum access required.'},
+    {type:'mcq',q:'"Security through strong design, not secrecy" describes which principle?',opts:['Least Privilege','Complete Mediation','Open Design','Separation of Privilege'],ans:2,exp:'Open Design means security should come from strong, verifiable design rather than keeping methods secret.'},
+    {type:'mcq',q:'A rootkit\'s name comes from:',opts:['The root directory of Windows','The Unix "root" superuser','A type of plant virus','A hardware root of trust'],ans:1,exp:'The word "root" comes from Unix where root is the most powerful user who can change anything.'},
+    {type:'mcq',q:'A rootkit can do all EXCEPT:',opts:['Change or delete files','Disable antivirus','Give remote access to attackers','Improve system performance'],ans:3,exp:'Rootkits are malicious — they harm, not improve. They hide, steal, and give attackers control.'},
+    {type:'mcq',q:'Buffer overflow attacks target which OS protection mechanism?',opts:['User Authentication','Memory Protection','Fair Sharing','File Protection'],ans:1,exp:'Buffer overflow attacks try to write beyond assigned memory boundaries, targeting Memory Protection.'},
+    {type:'mcq',q:'Fair Sharing in an OS means:',opts:['Splitting files equally among users','CPU scheduling gives every process a fair share of time','All users have the same password','Hardware is shared physically'],ans:1,exp:'Fair Sharing uses CPU scheduling to give every process a small time slice, preventing monopolization.'},
+    {type:'mcq',q:'Why should security be built in from the beginning of OS design?',opts:['It is cheaper','Adding it later often fails — like installing locks after a house is built','The OS is too fast to add it later','Users demand it'],ans:1,exp:'When security is "added on" at the end, it often fails. Security must be designed in from the start.'},
+    {type:'mcq',q:'Layered OS design means:',opts:['All code runs at the same level','Inner layers handle critical tasks and outer layers handle user programs','Security layers can be removed freely','There is only one layer'],ans:1,exp:'In layered design, inner layers handle critical jobs (memory, hardware) while outer layers handle user programs.'},
+    {type:'mcq',q:'Which of the following is the most security-critical authentication function?',opts:['Displaying the password box','Masking input with asterisks','Modifying the password table','Showing error messages'],ans:2,exp:'Modifying the password table is the most security-critical function — it could allow unauthorized access if compromised.'},
+    {type:'mcq',q:'Complete Mediation means:',opts:['Only some requests are checked','Every resource request must be checked','Mediation can be skipped for admins','Only network requests are checked'],ans:1,exp:'Complete Mediation requires that EVERY request to use a resource must be verified — no exceptions.'},
+    {type:'mcq',q:'Separation of Privilege means:',opts:['All users have equal privileges','No single user or process has all control','Only one admin account exists','Privileges cannot be changed'],ans:1,exp:'Separation of Privilege ensures no single user or process has total control over the system.'},
+    {type:'tf',q:'If the OS is compromised, only the OS is affected, not other programs.',ans:false,exp:'False. If the OS is compromised, the attacker can control the ENTIRE computer and all programs.'},
+    {type:'tf',q:'The Trusted Computing Base (TCB) includes both hardware and software.',ans:true,exp:'Correct! The TCB is the complete set of software AND hardware that enforces all security rules.'},
+    {type:'tf',q:'A rootkit operates openly and is easily detected by users.',ans:false,exp:'False. Rootkits hide inside the OS and perform actions without the user\'s knowledge.'},
+    {type:'tf',q:'The kernel is the core part of the OS that manages CPU, memory, and hardware communication.',ans:true,exp:'Correct! The kernel is the central component managing the most critical system resources.'},
+    {type:'tf',q:'Adding security after an OS is built is just as effective as building it in from the start.',ans:false,exp:'False. Security must be part of the original design — adding it later often fails.'},
+  ],
+  ch10: [
+    {type:'mcq',q:'Why is prevention alone not enough for network security?',opts:['Prevention is too expensive','Some attacks bypass preventive barriers, especially from insiders','Prevention doesn\'t exist','Networks are always secure'],ans:1,exp:'Some attacks succeed despite firewalls and access controls, especially insider threats. Detection is also needed.'},
+    {type:'mcq',q:'An IDS acts most like a:',opts:['Lock on a door','Smoke detector','Fire extinguisher','Security camera only'],ans:1,exp:'An IDS is like a smoke detector — it raises an alert when something unusual occurs.'},
+    {type:'mcq',q:'The IDS continuous loop is:',opts:['Plan → Execute → Review → Maintain','Collect → Analyze → Record → Respond','Identify → Protect → Detect → Respond','Scan → Alert → Block → Report'],ans:1,exp:'The IDS model follows: Collect → Analyze → Record → Respond, in a continuous loop.'},
+    {type:'mcq',q:'A Signature-Based IDS:',opts:['Learns normal behavior over time','Looks for patterns of known attacks','Combines multiple detection methods','Blocks attacks automatically'],ans:1,exp:'Signature-Based IDS matches activity against stored patterns of known attacks — it cannot detect unknown attacks.'},
+    {type:'mcq',q:'Which IDS type may produce false alarms until it learns normal behavior?',opts:['Signature-Based','Anomaly-Based','Hybrid','Network-Based'],ans:1,exp:'Anomaly-Based IDS learns what "normal" looks like and flags deviations — it may raise false alarms initially.'},
+    {type:'mcq',q:'HIDS stands for:',opts:['Hybrid Intrusion Detection System','Host-Based Intrusion Detection System','Hardware Intrusion Detection Sensor','High-level Intrusion Detection Service'],ans:1,exp:'HIDS = Host-Based Intrusion Detection System, installed on a single computer to monitor its activity.'},
+    {type:'mcq',q:'NIDS monitors:',opts:['Only one computer','All network traffic passing between computers','Only email traffic','Only wireless connections'],ans:1,exp:'NIDS (Network-Based IDS) is a separate device that watches ALL network traffic to protect the whole network.'},
+    {type:'mcq',q:'The key difference between IDS and IPS is that IPS:',opts:['Only monitors passively','Takes automatic action to block threats','Cannot detect threats','Has no response mechanism'],ans:1,exp:'IPS takes automatic action (blocking, disconnecting) while IDS only alerts and waits for human decision.'},
+    {type:'mcq',q:'An IPS is placed:',opts:['Outside the network','Directly in the path of network traffic','Only on individual computers','In a separate data center'],ans:1,exp:'IPS is placed directly in the path of network traffic so it can block attacks instantly.'},
+    {type:'mcq',q:'A false positive in IDS/IPS means:',opts:['A real attack is detected','Normal activity is incorrectly flagged as suspicious','An attack is missed entirely','The system shuts down'],ans:1,exp:'A false positive occurs when the system incorrectly identifies normal behavior as an attack.'},
+    {type:'mcq',q:'A false negative means:',opts:['Normal activity is blocked','A real attack is missed/not detected','Too many alerts are generated','The system works perfectly'],ans:1,exp:'A false negative is when a real attack goes undetected — the system fails to identify it.'},
+    {type:'mcq',q:'SIEM stands for:',opts:['Security Incident Event Manager','Security Information and Event Management','System Intrusion and Event Monitor','Secure Internet Endpoint Monitor'],ans:1,exp:'SIEM = Security Information and Event Management — collects alerts and logs from many devices in one place.'},
+    {type:'mcq',q:'Load balancing helps with:',opts:['Encrypting data','Distributing traffic so no single machine is overloaded','Detecting malware','Creating backups'],ans:1,exp:'Load balancing distributes network traffic among servers so no single machine becomes overloaded.'},
+    {type:'mcq',q:'NGFW stands for:',opts:['Network Gateway Firewall','Next-Generation Firewall','New General Firewall','Network Guard Firewall'],ans:1,exp:'NGFW = Next-Generation Firewall, which applies advanced, modern security rules.'},
+    {type:'mcq',q:'A Hybrid IDS:',opts:['Uses only anomaly detection','Uses only signature detection','Combines signature and anomaly detection','Doesn\'t detect anything'],ans:2,exp:'A Hybrid IDS combines both signature-based and anomaly-based methods for improved accuracy.'},
+    {type:'mcq',q:'Without proper network management, which problem can occur?',opts:['Networks become faster','Devices may become outdated and vulnerable','Security automatically improves','No issues arise'],ans:1,exp:'Without management, devices become outdated, capacity overloaded, and detection data goes unreviewed.'},
+    {type:'mcq',q:'IDS primarily:',opts:['Blocks all traffic','Detects and alerts about threats','Automatically fixes vulnerabilities','Replaces firewalls'],ans:1,exp:'IDS primarily detects threats and alerts administrators — it does not automatically block or fix anything.'},
+    {type:'tf',q:'An IDS replaces the need for firewalls.',ans:false,exp:'False. IDS complements firewalls — it detects threats that bypass preventive controls, not replace them.'},
+    {type:'tf',q:'An IPS reacts during detection, while an IDS reacts after detection.',ans:true,exp:'Correct! IPS takes action in real-time during detection; IDS alerts after detection for human decision.'},
+    {type:'tf',q:'Signature-Based IDS can detect new, unknown attacks.',ans:false,exp:'False. Signature-Based IDS can only detect known attacks that match stored patterns — not zero-day threats.'},
+    {type:'tf',q:'HIDS focuses on what happens inside one host, while NIDS observes network traffic.',ans:true,exp:'Correct! HIDS monitors a single computer; NIDS monitors all network traffic.'},
+    {type:'tf',q:'IPS needs regular updates and human oversight to remain effective.',ans:true,exp:'Correct! Without regular updates and oversight, IPS can miss new threats or block legitimate traffic.'},
+  ],
+  ch11: [
+    {type:'mcq',q:'What does encryption do to data?',opts:['Deletes it permanently','Converts it to unreadable form only authorized people can decode','Speeds up transmission','Compresses file size'],ans:1,exp:'Encryption converts readable information into a secret, unreadable form that only authorized people can decode.'},
+    {type:'mcq',q:'In link encryption, data is decrypted at:',opts:['Only the final destination','Every router along the path','Only the sender\'s device','Nowhere — it stays encrypted'],ans:1,exp:'In link encryption, data is decrypted at every router to read the address, then re-encrypted for the next hop.'},
+    {type:'mcq',q:'End-to-end encryption protects data:',opts:['Only on the first link','Only inside routers','From sender\'s device to receiver\'s device','Only in the browser'],ans:2,exp:'End-to-end encryption keeps data encrypted the entire way — only the sender and receiver can read it.'},
+    {type:'mcq',q:'The padlock 🔒 in your browser indicates:',opts:['The website is always trustworthy','SSL/TLS encryption is active','The computer has antivirus','The website is government-approved'],ans:1,exp:'The padlock shows that SSL/TLS is active and your connection to the website is encrypted.'},
+    {type:'mcq',q:'What does the website send to prove its identity during SSL/TLS?',opts:['A username and password','A digital certificate','An IP address','A cookie'],ans:1,exp:'The website sends a digital certificate so the browser can verify the website is genuine.'},
+    {type:'mcq',q:'SSH is used to protect:',opts:['Web browsing','Remote logins and system control','Email attachments','Wi-Fi passwords'],ans:1,exp:'SSH (Secure Shell) protects remote logins and system control over a network.'},
+    {type:'mcq',q:'VPN stands for:',opts:['Virtual Protocol Network','Virtual Private Network','Verified Public Network','Variable Packet Node'],ans:1,exp:'VPN = Virtual Private Network — creates a secure tunnel inside the public Internet.'},
+    {type:'mcq',q:'IPsec adds which capabilities to Internet communication?',opts:['Speed and bandwidth','Encryption and identity checks','File compression','Wireless connectivity'],ans:1,exp:'IPsec (Internet Protocol Security) adds encryption and identity verification to Internet communication.'},
+    {type:'mcq',q:'A firewall\'s main purpose is to:',opts:['Speed up the internet','Control incoming/outgoing traffic based on security rules','Store backup data','Manage email accounts'],ans:1,exp:'A firewall checks all incoming and outgoing network traffic and decides whether to allow or block it based on rules.'},
+    {type:'mcq',q:'A Network Firewall protects:',opts:['A single device','An entire network','Only wireless devices','Only servers'],ans:1,exp:'A Network Firewall sits between the Internet and the internal network, protecting the entire network.'},
+    {type:'mcq',q:'A Host/Personal Firewall protects:',opts:['An entire network','Multiple data centers','A single computer or device','The entire Internet'],ans:2,exp:'A Host/Personal Firewall (e.g., Windows Firewall) protects one single computer or device.'},
+    {type:'mcq',q:'Firewalls log decisions so that:',opts:['Users can see their browsing history','Administrators can check for attacks later','The internet runs faster','Encryption is stronger'],ans:1,exp:'Every firewall decision (allow or block) is recorded in a log for later review and attack analysis.'},
+    {type:'mcq',q:'Using both link and end-to-end encryption together provides:',opts:['Weaker security','The strongest protection','Slower performance only','No additional benefit'],ans:1,exp:'Using both provides strong protection: link encryption secures the path, end-to-end secures the message itself.'},
+    {type:'mcq',q:'"https://" means:',opts:['The website is free','SSL or TLS is active','The website is a government site','The connection is unencrypted'],ans:1,exp:'The "https://" prefix indicates that SSL or TLS encryption is active for that connection.'},
+    {type:'mcq',q:'Which step comes FIRST in the SSL/TLS handshake?',opts:['Browser creates a secret key','Website sends a certificate','Browser asks the website to start a secure session','Both sides encrypt data'],ans:2,exp:'Step 1: The browser asks the website to start a secure session. Then the website sends its certificate.'},
+    {type:'mcq',q:'A VPN creates a:',opts:['Public network','Secure tunnel inside the public Internet','Physical private cable','New ISP connection'],ans:1,exp:'A VPN creates a secure, encrypted tunnel through the public Internet.'},
+    {type:'mcq',q:'Firewalls can be:',opts:['Only hardware devices','Only software programs','Both hardware devices and software programs','Neither hardware nor software'],ans:2,exp:'Firewalls can be physical devices OR software programs — both serve to control and filter network access.'},
+    {type:'tf',q:'In link encryption, data is visible inside routers.',ans:true,exp:'Correct! In link encryption, data is decrypted at each router to read the address, so it is temporarily visible.'},
+    {type:'tf',q:'End-to-end encryption allows routers to see the message content.',ans:false,exp:'False. With end-to-end encryption, only the sender and receiver can read the message — routers cannot.'},
+    {type:'tf',q:'A firewall only monitors incoming traffic, not outgoing.',ans:false,exp:'False. Firewalls watch BOTH directions — incoming from the Internet AND outgoing from the internal network.'},
+    {type:'tf',q:'SSL/TLS protects data before it leaves your computer.',ans:false,exp:'False. SSL/TLS protects data AFTER it leaves your computer (during transit). Browser-side threats still exist.'},
+    {type:'tf',q:'IPsec and VPN together protect data, privacy, and identity on shared networks.',ans:true,exp:'Correct! Together they protect data, privacy, and identity when using public/shared networks.'},
+  ],
+  ch12: [
+    {type:'mcq',q:'Why do attackers target web browsers?',opts:['Browsers are always offline','Browsers connect users directly to the internet and contain valuable data','Browsers have no security features','Browsers cannot display websites'],ans:1,exp:'Browsers connect users directly to the internet and contain valuable data like passwords and bank details.'},
+    {type:'mcq',q:'A Man-in-the-Browser attack uses:',opts:['A firewall','A Trojan that hides inside the browser to steal data before encryption','A physical keylogger','A rogue access point'],ans:1,exp:'Man-in-the-Browser uses a Trojan (like SilentBanker) inside the browser to steal data before it is encrypted.'},
+    {type:'mcq',q:'A Page-in-the-Middle attack involves:',opts:['Modifying router settings','A fake login page that collects passwords','Encrypting all traffic','Installing antivirus software'],ans:1,exp:'A Page-in-the-Middle attack presents a fake login page to steal user credentials.'},
+    {type:'mcq',q:'A keystroke logger can be:',opts:['Only hardware','Only software','Both hardware and software','Neither hardware nor software'],ans:2,exp:'Keystroke loggers come in two forms: hardware (a physical plug-in device) and software (silently installed).'},
+    {type:'mcq',q:'Cross-Site Scripting (XSS) works by:',opts:['Physically stealing a computer','Injecting malicious code into a web page that runs in visitors\' browsers','Sending spam emails','Breaking encryption'],ans:1,exp:'XSS injects code into web pages; when users visit, their browsers run the code and leak sensitive data.'},
+    {type:'mcq',q:'SQL Injection attacks target:',opts:['Web browsers','Databases behind websites','Wi-Fi networks','Operating system kernels'],ans:1,exp:'SQL Injection sneaks database commands into web forms, making the database reveal all its data.'},
+    {type:'mcq',q:'Ransomware does what?',opts:['Speeds up the computer','Encrypts files and demands payment','Installs security updates','Improves network performance'],ans:1,exp:'Ransomware encrypts valuable files and demands money to unlock them — paying doesn\'t guarantee recovery.'},
+    {type:'mcq',q:'Clickjacking works by:',opts:['Displaying a harmless button over a hidden dangerous one','Clicking random links automatically','Blocking all mouse input','Disabling the keyboard'],ans:0,exp:'Clickjacking hides a dangerous button under a harmless one, tricking users into clicking "Yes" unknowingly.'},
+    {type:'mcq',q:'A Drive-By Download:',opts:['Requires the user to approve installation','Installs malware automatically when visiting a compromised site','Only affects mobile devices','Is a legitimate download method'],ans:1,exp:'Drive-By Downloads install malware automatically — just visiting the wrong page can be enough.'},
+    {type:'mcq',q:'Spear phishing differs from regular phishing because it is:',opts:['Sent to millions randomly','Personalized and aimed at specific people','Always sent via phone calls','Less dangerous'],ans:1,exp:'Spear phishing is personalized phishing targeting specific individuals or organizations.'},
+    {type:'mcq',q:'Smishing is phishing through:',opts:['Email','SMS/text messages','Phone calls','Social media'],ans:1,exp:'Smishing = phishing via SMS/text messages.'},
+    {type:'mcq',q:'Vishing is phishing through:',opts:['Email','Text messages','Phone or voice calls','Video conferences'],ans:2,exp:'Vishing = phishing via phone or voice calls.'},
+    {type:'mcq',q:'A Web Bug (Tracking Pixel) is:',opts:['A visible image with a virus','An invisible image that secretly reports user activity','A browser extension','A type of pop-up ad'],ans:1,exp:'A Web Bug is an invisible image embedded in a page that secretly reports what users do online.'},
+    {type:'mcq',q:'Excessive app permissions means:',opts:['Apps ask for less access than needed','Apps ask for permissions they don\'t really need','Apps have no permissions','Apps automatically deny all access'],ans:1,exp:'Excessive permissions = apps requesting access they don\'t need (e.g., a flashlight app asking for location).'},
+    {type:'mcq',q:'In 2021, approximately what percentage of all email was spam?',opts:['10-20%','30-40%','50-60%','70-80%'],ans:3,exp:'In 2021, about 70-80% of all email traffic was spam.'},
+    {type:'mcq',q:'A Trojan horse is malware that:',opts:['Replicates itself across networks','Tricks users by pretending to be something safe or useful','Only targets servers','Encrypts files for ransom'],ans:1,exp:'A Trojan pretends to be legitimate software but secretly performs malicious actions.'},
+    {type:'mcq',q:'Which is NOT a recommended defense against browser attacks?',opts:['Keep browser updated','Download from trusted sites','Click on all pop-up ads for updates','Use antivirus and firewall'],ans:2,exp:'Clicking random pop-ups is dangerous — you should only install updates from trusted, official sources.'},
+    {type:'tf',q:'Most browser attacks succeed when authentication is weak or broken.',ans:true,exp:'Correct! Weak authentication allows attackers to position themselves between users and websites.'},
+    {type:'tf',q:'Paying ransomware attackers always guarantees getting your data back.',ans:false,exp:'False. Paying doesn\'t always mean getting data back — there is no guarantee.'},
+    {type:'tf',q:'Apps from official stores (Google Play, Apple App Store) can never contain malicious code.',ans:false,exp:'False. Even apps in trusted stores can have hidden malicious code — always check permissions and reviews.'},
+    {type:'tf',q:'Spam emails can carry links that install malware or steal data.',ans:true,exp:'Correct! Spam isn\'t just annoying — it can carry malicious links and attachments.'},
+    {type:'tf',q:'Jailbreaking or rooting your device makes it more secure.',ans:false,exp:'False. Jailbreaking/rooting removes security protections and makes devices MORE vulnerable.'},
+  ],
+  ch13: [
+    {type:'mcq',q:'A computer crime is:',opts:['Only hacking into networks','Any illegal act involving computer technology','Only sending spam emails','Only physical theft of computers'],ans:1,exp:'A computer crime is any illegal act that involves using computer technology in any way.'},
+    {type:'mcq',q:'A computer can be all EXCEPT:',opts:['The target of a crime','The tool used to commit a crime','The place where evidence exists','Immune to criminal activity'],ans:3,exp:'A computer can be a target, tool, or evidence container — it is never immune to criminal activity.'},
+    {type:'mcq',q:'The Council of Europe Convention on Cybercrime was established in:',opts:['1995','2001','2010','2018'],ans:1,exp:'The Budapest Convention (Council of Europe Convention on Cybercrime) was established in 2001.'},
+    {type:'mcq',q:'GDPR was enacted by:',opts:['Saudi Arabia','United States','European Union','United Nations'],ans:2,exp:'GDPR (General Data Protection Regulation) was enacted by the European Union in 2018.'},
+    {type:'mcq',q:'Saudi Arabia\'s Anti-Cybercrime Law can penalize with up to:',opts:['1 year imprisonment','5 years imprisonment','10 years imprisonment and 5 million SAR','Life imprisonment'],ans:2,exp:'The Anti-Cybercrime Law includes penalties of fines up to 5 million SAR and imprisonment up to 10 years.'},
+    {type:'mcq',q:'PDPL in Saudi Arabia protects:',opts:['Physical buildings','Personal data of individuals','Military secrets only','Company logos'],ans:1,exp:'PDPL (Personal Data Protection Law) protects individuals\' personal data and regulates how it is collected, processed, and shared.'},
+    {type:'mcq',q:'The main difference between law and ethics is:',opts:['They are exactly the same thing','Law defines what is legal; ethics defines what is right','Ethics is enforced by police','Law is based on personal values'],ans:1,exp:'Law tells us what is illegal (enforced by courts); ethics helps us choose what is responsible (guided by values).'},
+    {type:'mcq',q:'Which is an ethical principle for AI in security?',opts:['Maximum data collection','Beneficence — "Do no harm"','Ignoring user consent','Biased decision-making'],ans:1,exp:'Beneficence means "Do no harm" — prevent AI systems from amplifying attacks or bias.'},
+    {type:'mcq',q:'CFAA (Computer Fraud and Abuse Act) is a law from:',opts:['European Union','Saudi Arabia','United States','Japan'],ans:2,exp:'CFAA is a United States law that criminalizes unauthorized access to computers and networks.'},
+    {type:'mcq',q:'Incident analysis with ethics also examines:',opts:['Only technical failures','Human behavior behind the incident','Only the cost of damage','Only hardware issues'],ans:1,exp:'When we add ethics to incident analysis, we also look at the human behavior and decisions behind the event.'},
+    {type:'mcq',q:'How do we analyze a case ethically? The FIRST step is:',opts:['Choose the best action immediately','Gather all the facts carefully','Identify who was affected','Apply ethical principles'],ans:1,exp:'Step 1 is to gather all facts carefully — understanding what happened before making judgments.'},
+    {type:'mcq',q:'AI helps attackers by:',opts:['Detecting attacks faster','Generating deepfakes and automating large-scale attacks','Protecting user privacy','Predicting threats for defenders'],ans:1,exp:'AI helps attackers generate fake content (deepfakes, phishing), automate attacks, and learn system weaknesses.'},
+    {type:'mcq',q:'The ethical principle of "Justice" in AI means:',opts:['Punishing all users equally','Ensuring fair access and unbiased protection for all','Maximizing profit','Collecting maximum data'],ans:1,exp:'Justice means ensuring fair access and unbiased security protection for all users.'},
+    {type:'mcq',q:'Why are computer criminals hard to catch?',opts:['Crimes only happen in one country','They use simple techniques','Crimes cross borders, evidence is easily deleted, and some countries have weak laws','All criminals are known to police'],ans:2,exp:'Cybercriminals are hard to catch because crimes cross many countries, attackers hide their identity, evidence can be deleted, and some countries have weak cybercrime laws.'},
+    {type:'mcq',q:'HIPAA protects:',opts:['Email communications','Health/medical information privacy','Software licenses','Internet domain names'],ans:1,exp:'HIPAA (Health Insurance Portability and Accountability Act) protects patients\' medical information.'},
+    {type:'mcq',q:'CAN-SPAM Act regulates:',opts:['Computer viruses','Unwanted commercial emails','Network firewalls','Database security'],ans:1,exp:'CAN-SPAM regulates commercial email, requiring truthful information and opt-out options.'},
+    {type:'mcq',q:'Ethics is NOT the same as:',opts:['Moral reasoning','Religion','Professional responsibility','Personal values'],ans:1,exp:'Ethics is not the same as religion — it is about human behavior and decision-making, not belief systems.'},
+    {type:'tf',q:'One computer crime can belong to more than one crime type.',ans:true,exp:'Correct! A single crime can be classified as multiple types — e.g., both targeting and using a computer.'},
+    {type:'tf',q:'Everything that is legal is also ethical.',ans:false,exp:'False. Not everything legal is ethical, and not everything illegal is unethical. Ethics goes beyond law.'},
+    {type:'tf',q:'AI is only useful for cybersecurity defense and cannot be misused by attackers.',ans:false,exp:'False. AI is a double-edged sword — attackers use it for deepfakes, automated attacks, and finding vulnerabilities.'},
+    {type:'tf',q:'The "Respect for Persons" ethical principle includes getting consent before collecting data.',ans:true,exp:'Correct! Respect for Persons means protecting user privacy and obtaining consent before data collection.'},
+    {type:'tf',q:'ISO/IEC 27001 is a legally binding law.',ans:false,exp:'False. ISO/IEC 27001 and 27701 are internationally adopted frameworks/standards, not laws — but they are often required in audits.'},
+  ],
+};
+
+// ============================================================
+// QUIZ RENDERING & INTERACTION
+// ============================================================
+const scores = {};
+
+function renderQuizzes() {
+  for (const [chKey, questions] of Object.entries(quizData)) {
+    const chNum = chKey.replace('ch','');
+    const container = document.getElementById('questions' + chNum);
+    if (!container) continue;
+    scores[chKey] = { correct: 0, answered: 0, total: questions.length };
+    container.innerHTML = '';
+    questions.forEach((q, i) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'question';
+      qDiv.id = `${chKey}_q${i}`;
+
+      const label = q.type === 'mcq' ? 'MCQ' : 'True / False';
+      const labelClass = q.type === 'mcq' ? 'mcq' : 'tf';
+      const num = i + 1;
+
+      let optsHtml = '';
+      const options = q.type === 'tf' ? ['True','False'] : q.opts;
+      options.forEach((opt, oi) => {
+        optsHtml += `<div class="option" data-ch="${chKey}" data-qi="${i}" data-oi="${oi}" onclick="selectAnswer(this)">
+          <span class="radio"></span>
+          <span>${opt}</span>
+        </div>`;
+      });
+
+      qDiv.innerHTML = `
+        <div class="q-label ${labelClass}">${label} — Question ${num}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="options">${optsHtml}</div>
+        <div class="explanation" id="${chKey}_exp${i}">${q.exp}</div>
+      `;
+      container.appendChild(qDiv);
+    });
+    updateScore(chKey);
+  }
+}
+
+function selectAnswer(el) {
+  if (el.classList.contains('disabled')) return;
+  const ch = el.dataset.ch;
+  const qi = parseInt(el.dataset.qi);
+  const oi = parseInt(el.dataset.oi);
+  const q = quizData[ch][qi];
+  const qDiv = document.getElementById(`${ch}_q${qi}`);
+  const expDiv = document.getElementById(`${ch}_exp${qi}`);
+
+  // Determine correct answer index
+  let correctIdx;
+  if (q.type === 'tf') {
+    correctIdx = q.ans === true ? 0 : 1;
+  } else {
+    correctIdx = q.ans;
+  }
+
+  const allOpts = qDiv.querySelectorAll('.option');
+  const isCorrect = oi === correctIdx;
+
+  // Disable all options
+  allOpts.forEach(o => o.classList.add('disabled'));
+
+  // Highlight chosen
+  if (isCorrect) {
+    el.classList.add('correct');
+    qDiv.classList.add('answered-correct');
+    expDiv.className = 'explanation show correct-exp';
+    scores[ch].correct++;
+  } else {
+    el.classList.add('wrong');
+    allOpts[correctIdx].classList.add('correct');
+    qDiv.classList.add('answered-wrong');
+    expDiv.className = 'explanation show wrong-exp';
+  }
+  scores[ch].answered++;
+  updateScore(ch);
+}
+
+function updateScore(ch) {
+  const chNum = ch.replace('ch','');
+  const el = document.getElementById('score' + chNum);
+  if (el) el.textContent = `${scores[ch].correct} / ${scores[ch].total}`;
+}
+
+function resetQuiz(ch) {
+  const chNum = ch.replace('ch','');
+  scores[ch] = { correct: 0, answered: 0, total: quizData[ch].length };
+  updateScore(ch);
+  const container = document.getElementById('questions' + chNum);
+  container.querySelectorAll('.question').forEach(qDiv => {
+    qDiv.className = 'question';
+    qDiv.querySelectorAll('.option').forEach(o => {
+      o.classList.remove('disabled','correct','wrong');
+    });
+    qDiv.querySelector('.explanation').className = 'explanation';
+  });
+}
+
+// ============================================================
+// SIDEBAR ACTIVE STATE & SCROLL
+// ============================================================
+function updateActiveSidebar() {
+  const sections = document.querySelectorAll('.chapter');
+  const links = document.querySelectorAll('.sidebar a');
+  let current = '';
+  sections.forEach(s => {
+    const top = s.getBoundingClientRect().top;
+    if (top < 200) current = s.id;
+  });
+  links.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+}
+
+// Progress bar
+function updateProgress() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+// Back to top
+function updateBackToTop() {
+  const btn = document.getElementById('backToTop');
+  btn.classList.toggle('show', window.scrollY > 400);
+}
+
+// Sidebar toggle (mobile)
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Close sidebar on link click (mobile)
+document.querySelectorAll('.sidebar a').forEach(a => {
+  a.addEventListener('click', () => {
+    if (window.innerWidth <= 900) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  });
+});
+
+window.addEventListener('scroll', () => {
+  updateActiveSidebar();
+  updateProgress();
+  updateBackToTop();
+});
+
+// Initialize
+renderQuizzes();
+updateActiveSidebar();
+</script>
+</body>
+</html>
